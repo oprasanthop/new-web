@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Heart❤️ </title>
+  <meta name="description"
+    content="A magical, cinematic birthday celebration for Magie — filled with love, fireworks, and beautiful memories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ====== AUDIO CONTROLS ====== -->
+  <div id="audio-control" class="audio-control" title="Toggle Music">
+    <svg id="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+    <svg id="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      style="display:none">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </div>
+
+  <!-- ====== PAGE 1: LOGIN ====== -->
+  <div id="page-login" class="page active">
+    <canvas id="login-canvas"></canvas>
+    <div class="login-stars"></div>
+    <div class="floating-hearts-bg" id="login-hearts"></div>
+    <div class="login-emoji-rain" id="login-emoji-rain"></div>
+    <!-- Emoji background layer -->
+    <div class="login-bg-emojis" id="login-bg-emojis"></div>
+    <div class="page-content login-content glass-card">
+      <div class="login-logo">
+        <div class="logo-ring"></div>
+        <div class="logo-heart">❤️</div>
+      </div>
+      <h1 class="login-title">Welcome to a Special<br />Birthday Celebration</h1>
+      <p class="login-subtitle">🎉 "A magical surprise awaits..." 🎊</p>
+      <form id="login-form" autocomplete="off">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter your name..." />
+          <span class="input-glow"></span>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Your secret key..." />
+          <span class="input-glow"></span>
+        </div>
+        <p id="login-error" class="login-error" style="display:none;">Oops! That's not quite right. Try again ❤️</p>
+        <button type="submit" id="login-btn" class="btn-primary">
+          <span>Enter the Celebration</span>
+          <div class="btn-sparkles"></div>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====== PAGE 2: START CELEBRATION ====== -->
+  <div id="page-start" class="page">
+    <canvas id="start-canvas"></canvas>
+    <div class="floating-hearts-bg" id="start-hearts"></div>
+    <div class="page-content start-content">
+      <h1 class="start-title"> <span style="background: linear-gradient(135deg, #ffff00, #ff69b4, #ffd700);
+    -webkit-background-clip: text;
+    color: transparent; font-family: 'pacifico';font-style: italic;">Shall We Start the<br />Celebration? </span>🎉</h1>
+      <p class="start-subtitle">✨ A world of magic is just one click away... 💖</p>
+      <div class="start-buttons" id="start-buttons">
+        <button id="yes-btn" class="btn-yes">❤️ YES! 🎉</button>
+        <button id="no-btn" class="btn-no">🙈 NO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PAGE 3: WELCOME CELEBRATION ====== -->
+  <div id="page-welcome" class="page">
+    <canvas id="welcome-canvas"></canvas>
+    <div id="fireworks-container"></div>
+    <div id="confetti-container"></div>
+    <div id="balloons-container"></div>
+    <div class="floating-hearts-bg" id="welcome-hearts"></div>
+    <div class="page-content welcome-content">
+      <div class="welcome-stars-text">✨ ✨ ✨</div>
+      <h1 class="welcome-title">Happy Birthday</h1>
+      <h2 class="welcome-name">Jenny <span class="heart-pulse">❤️</span></h2>
+      <p class="welcome-subtitle">May your day be as magical as you are</p>
+      <button id="continue-btn" class="btn-glow">
+        ✨ Continue the Magic ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ====== PAGE 4: CAKE CEREMONY ====== -->
+  <div id="page-cake" class="page">
+    <canvas id="cake-canvas"></canvas>
+    <div id="cake-confetti"></div>
+    <div class="page-content cake-content">
+      <h1 class="cake-title"><span style="background: linear-gradient(135deg, #ffff00, #ff69b4, #ffd700);
+    -webkit-background-clip: text;
+    color: transparent; font-family: 'pacifico';font-style: italic;">Happy Birthday Jenny! </span>💕🌹</h1>
+      <div class="cake-scene" id="cake-scene">
+        <!-- Cake SVG -->
+        <div class="cake-wrapper">
+          <div class="cake-layer cake-layer-top">
+            <div class="cake-decoration">🌸 🌺 🌸</div>
+          </div>
+          <div class="cake-layer cake-layer-mid">
+            <div class="cake-decoration">✨ 💛 ✨</div>
+          </div>
+          <div class="cake-layer cake-layer-bot">
+            <div class="cake-decoration">🌹 💕 🌹</div>
+          </div>
+          <div class="cake-plate"></div>
+          <div class="candles-row" id="candles-row">
+            <div class="candle" data-id="1">
+              <div class="candle-flame" id="flame1">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle" data-id="2">
+              <div class="candle-flame" id="flame2">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle" data-id="3">
+              <div class="candle-flame" id="flame3">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle" data-id="4">
+              <div class="candle-flame" id="flame4">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body"></div>
+            </div>
+            <div class="candle" data-id="5">
+              <div class="candle-flame" id="flame5">
+                <div class="flame-inner"></div>
+              </div>
+              <div class="candle-body"></div>
+            </div>
+          </div>
+          <!-- Knife for cutting -->
+          <div class="cake-knife" id="cake-knife">
+            <div class="knife-handle"></div>
+            <div class="knife-blade"></div>
+          </div>
+          <!-- Slice -->
+          <div class="cake-slice" id="cake-slice"></div>
+        </div>
+      </div>
+      <p class="cake-prompt" id="cake-prompt">🌟 Take a deep breath and blow the candles... 💨</p>
+      <div id="cake-actions">
+        <button id="blow-btn" class="btn-primary cake-btn">💨 Blow Candles 🕯️</button>
+      </div>
+      <p class="wish-text" id="wish-text" style="display:none;">.💫<span style="background: linear-gradient(135deg, var(--gold), var(--pink-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;"> Make a Wish </span>❤️✨</p>
+      <!-- Cut cake result -->
+      <div id="cut-cake-result" style="display:none;" class="cut-cake-display">
+        <div class="cut-cake-emoji">🍰</div>
+        <p class="cut-cake-text">🎉 The cake has been cut! 🎂✨</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PAGE 5: GIFT SURPRISE ====== -->
+  <div id="page-gift" class="page">
+    <canvas id="gift-canvas"></canvas>
+    <div class="floating-hearts-bg" id="gift-hearts"></div>
+    <div class="page-content gift-content">
+      <h1 class="gift-title"> <span style="font-family: 'Playfair Display', serif;background: linear-gradient(135deg, var(--gold), var(--pink-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;">A Special Gift For You </span>🎁</h1>
+      <div class="gift-scene" id="gift-scene">
+        <div class="gift-box" id="gift-box">
+          <div class="gift-ribbon-v" id="ribbon-v"></div>
+          <div class="gift-ribbon-h" id="ribbon-h"></div>
+          <div class="gift-bow" id="gift-bow">
+            <div class="bow-left"></div>
+            <div class="bow-center"></div>
+            <div class="bow-right"></div>
+          </div>
+          <div class="gift-lid" id="gift-lid"></div>
+          <div class="gift-body-box"></div>
+          <div class="gift-particles" id="gift-particles"></div>
+        </div>
+      </div>
+      <div class="letter-wrapper" id="letter-wrapper" style="display:none;">
+        <div class="letter-paper" id="letter-paper">
+          <div class="letter-header">💌</div>
+          <div class="letter-body" id="letter-body"></div>
+          <div class="letter-heart" id="letter-heart" style="opacity:0;">❤️</div>
+        </div>
+      </div>
+      <div id="gift-action">
+        <button id="open-gift-btn" class="btn-primary gift-btn">🎁 Open Your Gift</button>
+      </div>
+      <button id="next-gift-btn" class="btn-glow" style="display:none;">Continue to Balloon Game 🎈✨</button>
+    </div>
+  </div>
+
+  <!-- ====== PAGE 6.5: BALLOON POP GAME ====== -->
+  <div id="page-balloon" class="page">
+    <canvas id="balloon-canvas"></canvas>
+    <div class="page-content balloon-content">
+      <h1 class="balloon-title">🎈 Pop the Balloons! 🎈</h1>
+      <p class="balloon-subtitle">Pop <strong>3 balloons</strong> to win a chocolate surprise! 🍫</p>
+      <div class="balloon-counter">
+        <span id="balloon-popped-count">0</span> / 3 🎈 popped!
+      </div>
+      <div id="balloon-game-area" class="balloon-game-area"></div>
+      <div id="chocolate-reward" class="chocolate-reward" style="display:none;">
+        <div class="choco-fall-wrapper" id="choco-fall-wrapper"></div>
+        <div class="choco-message">
+          <div class="choco-emoji">🍫</div>
+          <h2>Yay! You won a Chocolate! 🍫🎉</h2>
+          <p>Sweet reward for a sweet person! 💖</p>
+          <button id="balloon-continue-btn" class="btn-glow">Continue to Memories ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PAGE 7: FINAL MEMORIES ====== -->
+  <div id="page-final" class="page">
+    <div id="scenes-container">
+      <div class="scene" id="scene-beach">
+        <div class="scene-bg beach-bg"></div>
+        <div class="scene-label">🌙 Moonlit Beach</div>
+        <div class="scene-petals" id="petals-beach"></div>
+      </div>
+      <div class="scene" id="scene-blossom">
+        <div class="scene-bg blossom-bg"></div>
+        <div class="scene-label">🌸 Cherry Blossom Garden</div>
+        <div class="scene-petals" id="petals-blossom"></div>
+      </div>
+      <div class="scene" id="scene-lavender">
+        <div class="scene-bg lavender-bg"></div>
+        <div class="scene-label">💜 Lavender Fields</div>
+        <div class="scene-petals" id="petals-lavender"></div>
+      </div>
+      <div class="scene" id="scene-mountain">
+        <div class="scene-bg mountain-bg"></div>
+        <div class="scene-label">🌄 Mountain Sunrise</div>
+        <div class="scene-petals" id="petals-mountain"></div>
+      </div>
+      <div class="scene" id="scene-aurora">
+        <div class="scene-bg aurora-bg"></div>
+        <div class="scene-label">🌌 Northern Lights</div>
+        <div class="scene-petals" id="petals-aurora"></div>
+      </div>
+      <div class="scene" id="scene-lake">
+        <div class="scene-bg lake-bg"></div>
+        <div class="scene-label">⭐ Starry Lake</div>
+        <div class="scene-petals" id="petals-lake"></div>
+      </div>
+      <div class="scene" id="scene-lantern">
+        <div class="scene-bg lantern-bg"></div>
+        <div class="scene-label">🏮 Floating Lantern Festival</div>
+        <div class="scene-petals" id="petals-lantern"></div>
+      </div>
+      <div class="scene" id="scene-bridge">
+        <div class="scene-bg bridge-bg"></div>
+        <div class="scene-label">🌉 Romantic Bridge</div>
+        <div class="scene-petals" id="petals-bridge"></div>
+      </div>
+    </div>
+    <div class="final-overlay" id="final-overlay" style="display:none;">
+      <div class="final-hearts-container" id="final-hearts"></div>
+      <canvas id="final-canvas"></canvas>
+      <div class="final-content">
+        <div class="final-sparkles">🎉 ✨ 🎊 💫 🎉</div>
+        <h1 class="final-title">Happy Birthday<br /><span class="final-name">Magie ❤️🌹</span></h1>
+        <p class="final-quote">💖 "May every dream you hold become reality, every smile grow brighter, and every day
+          bring
+          you happiness beyond words." 💖
+        </p>
+        <div class="final-made">Made with Love ❤️ 🌹💕</div>
+        <div class="final-floating-hearts" id="final-floating"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page transition overlay -->
+  <div id="page-transition" class="page-transition"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
